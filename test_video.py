@@ -288,7 +288,7 @@ def run_one_point_with_stream(p_net, i_net, args):
         if args['src_type'] == 'png':
             recon_writer = PNGWriter(args['bin_folder'], args['src_width'], args['src_height'])
         elif args['src_type'] == 'yuv420':
-            output_yuv_path = args['curr_rec_path'].replace('.yuv', f'_{total_kbps}kbps.yuv')
+            output_yuv_path = args['curr_rec_path'].removesuffix('.yuv') + f'_{total_kbps}kbps.yuv'
             recon_writer = YUV420Writer(output_yuv_path, args['src_width'], args['src_height'])
 
     while decoded_frame_number < frame_num:
@@ -463,7 +463,7 @@ def worker(args):
     args['src_path'] = os.path.join(args['dataset_path'], sub_dir_name)
     args['bin_folder'] = bin_folder
     args['curr_bin_path'] = os.path.join(bin_folder, f'{args['seq']}_q{args['qp_i']}.bin')
-    args['curr_rec_path'] = args['curr_bin_path'].replace('.bin', '.mp4')
+    args['curr_rec_path'] = args['curr_bin_path'].replace('.bin', '.yuv')
     args['curr_json_path'] = args['curr_bin_path'].replace('.bin', '.json')
 
     result = run_one_point_with_stream(g_p_net, g_i_net, args)
